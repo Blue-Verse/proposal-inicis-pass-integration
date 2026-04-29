@@ -91,4 +91,129 @@ job:
 
 ## 6. 최종 산출물
 
-(8단계 완료 후 추가)
+### 제안서 사이트 URL
+
+https://proposal-router.claude-ai-b27.workers.dev/proposal-inicis-pass-integration/
+
+### 지원 금액 (복사용)
+
+```
+4,500,000원 (VAT 별도)
+```
+
+### 지원 기간 (복사용)
+
+```
+30일
+```
+
+### 클라이언트 질문 답변
+
+해당 없음 (공고에 별도 클라이언트 질문 없음)
+
+### 지원 내용 (전체 텍스트)
+
+```
+안녕하세요, Python/React 기반 웹사이트 KG이니시스 결제 및 PASS 본인인증 기능 연동 개발 프로젝트에 지원합니다.
+
+본 프로젝트에 대한 상세 제안서(견적서, 공수계산서, PRD, 일정, 포트폴리오)를 별도 페이지로 준비하였습니다. 아래 링크에서 확인해 주시면 감사하겠습니다.
+▶ 제안서 상세 페이지: https://proposal-router.claude-ai-b27.workers.dev/proposal-inicis-pass-integration/
+▶ 위시켓 포트폴리오: https://www.wishket.com/partners/p/blueverse1/
+
+---
+
+<프로젝트 진행 제안>
+
+■ 프로젝트 분석
+- 운영 중인 Python·React 웹사이트에 통신사 PASS 본인인증과 KG이니시스 웹표준·모바일 결제를 추가 연동하는 프로젝트
+- 핵심 작업: ① 기존 Python/JS 소스 및 DB 분석 ② PASS 인증 페이로드 암복호화·콜백·CI/DI 추출·회원 DB 맵핑 ③ KG이니시스 결제창 호출, 최종 승인(Auth) API, 망취소, 웹훅(Noti) 멱등 처리 ④ 테스트·상용 배포 지원
+- Python 백엔드에서 외부 PG(가상계좌)·KYC(NICE) API를 직접 연동·운영한 유사 경험을 바탕으로 동일 패턴 적용 가능
+
+■ 작업 일정
+
+[Phase 1] Day 1–5 · 분석/설계
+- 기존 Python·JS 소스코드 및 DB 아키텍처 분석
+- 회원·주문 모델 매핑, 연동 시퀀스 다이어그램 작성
+
+[Phase 2] Day 6–14 · PASS 본인인증 연동
+- PC/모바일 인증 모듈 호출, 페이로드 암호화·서버 브릿지
+- 콜백 복호화 → CI/DI 추출, 회원 DB 대조·세션 갱신
+
+[Phase 3] Day 15–22 · KG이니시스 결제 연동
+- PC 웹표준·모바일 결제창 호출
+- 최종 승인(Auth) API, 망취소, 웹훅(Noti) 서명 검증·멱등 처리, 주문 상태 DB 트랜잭션 보장
+
+[Phase 4] Day 23–27 · 통합 QA
+- 시나리오 QA(성공/실패/망취소/웹훅), 보안 점검(HTTPS·암복호화·로그 마스킹)
+
+[Phase 5] Day 28–30 · 상용 배포 및 문서
+- 상용 환경 배포 지원, API 연동 가이드 문서 최종본
+
+■ 마일스톤 및 산출물
+- M1 Day 5: 분석서 + 시퀀스 다이어그램 승인
+- M2 Day 14: 테스트 환경 PASS 정상 동작
+- M3 Day 22: 테스트 결제 승인/망취소/웹훅 정상
+- M4 Day 27: 통합 QA 통과
+- M5 Day 30: 상용 배포 완료 + 가이드 문서 납품
+- 최종 산출물: 수정 소스코드 원본, API 연동 가이드 문서 (시퀀스 다이어그램·환경 변수 키 목록·테스트 케이스·운영 체크리스트)
+
+■ 미팅 시 협의 필요 사항
+- 기존 Python 프레임워크(FastAPI/Django/Flask) 및 DB(MySQL/PostgreSQL) 확정
+- KG이니시스 가맹 정보(MID·시크릿 키·결제수단), PASS 통신사 인증 키 전달 방식
+- 기존 회원 모델의 CI/DI 보관 정책 (저장 가능 여부·암호화 방식)
+- 결제 시나리오 범위 (일반결제만 vs 가상계좌·간편결제 포함 여부 확인)
+- 웹훅 수신 엔드포인트 도메인·HTTPS 인증서 상태
+- 상용 배포 일정 및 자사 PM 검수 일정
+
+---
+
+<유사 프로젝트 진행 경험>
+
+▶ P2P 크라우드펀딩 플랫폼 (2019.12 ~ 2020.01)
+- 프로젝트 유형: 핀테크 / P2P 대출 / 결제·KYC 연동
+- 핵심 기능: NICE KYC(CheckPlus·SafeKey·NPAC) 본인인증, 가상계좌(Seyfert·PayGate) 결제 자동화, 4종 대출 유형
+- 유사점: Python·Django 백엔드에서 본인인증 + PG 결제 풀스택 연동, CI/DI 식별정보 보호 처리, 외부 API 트랜잭션 정합성 패턴
+- 기술 스택: Python, Django, MySQL, NICE KYC, 가상계좌
+
+▶ VC 펀드 관리 플랫폼 (2023.11 ~ 2024.12, 14개월)
+- 프로젝트 유형: 핀테크 / VC / 본인인증 + 보안
+- 핵심 기능: NICE KYC 본인인증, 5계층 보안+DLP+GeoIP, 200~300+ API 엔드포인트
+- 유사점: 통신사 본인인증 흐름과 CI/DI 처리, 핀테크 수준 보안 요구사항 적용 경험
+- 기술 스택: Next.js, NestJS, MySQL, NICE KYC, AWS
+
+▶ 필라테스 프랜차이즈 관리 플랫폼 (2019.09 ~ 2019.12)
+- 프로젝트 유형: B2B2C / 예약·결제·CRM
+- 핵심 기능: 수업 예약, 결제(PG), 강사·출결 관리, 3 플랫폼(Android/iOS/Web) 동시 출시
+- 유사점: 운영 중인 서비스에 결제 모듈 통합, 트랜잭션 정합성 처리
+- 기술 스택: React Native, React, Node.js
+
+---
+
+<사용 기술과 툴>
+
+▶ 개발 기술
+- 백엔드: Python (FastAPI/Django/Flask 환경 호환)
+- 프론트엔드: React
+- 외부 연동: KG이니시스 (웹표준·모바일), 통신사 PASS 본인인증
+- 데이터: MySQL / PostgreSQL, Redis
+- 인프라: Nginx, Docker
+
+▶ 개발 도구 및 인프라
+- 버전 관리: GitHub
+- CI/CD: GitHub Actions
+- 클라우드: AWS / 클라이언트 운영 환경 호환
+- 컨테이너: Docker
+
+▶ 커뮤니케이션
+- 일일 진행 공유: Slack 또는 카카오톡
+- 주간 미팅: Zoom / Google Meet (자사 PM과)
+- 문서 공유: Notion 또는 Google Docs
+- 이슈 트래킹: GitHub Issues
+```
+
+### 관련 포트폴리오 추천
+
+1. **P2P 크라우드펀딩 플랫폼** — Python·Django 백엔드에 NICE KYC 본인인증 + 가상계좌(PG) 결제 직접 연동, 본 공고와 동일 패턴
+2. **VC 펀드 관리 플랫폼** — NICE KYC 본인인증 + 핀테크 수준 보안·외부 API 트랜잭션 정합성 운영
+3. **필라테스 프랜차이즈 관리 플랫폼** — 운영 서비스에 PG 결제 모듈 통합 경험
+
